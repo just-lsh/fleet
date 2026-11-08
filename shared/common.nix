@@ -5,6 +5,9 @@
   pkgs,
   ...
 }:
+let
+  wine = pkgs.wineWow64Packages.stableFull;
+in
 {
   imports = [
     ./sops.nix
@@ -30,8 +33,20 @@
   };
 
   boot.binfmt = {
-    emulatedSystems = [ "aarch64-linux" ];
+    emulatedSystems = [
+      "aarch64-linux"
+      "armv7l-linux"
+      "riscv64-linux"
+    ];
     preferStaticEmulators = true;
+
+    # Run Windows executables through wine. Registered by hand rather than
+    # through emulatedSystems, which would use a minimal wine and make Nix
+    # treat Windows as a build platform.
+    registrations.windows = {
+      magicOrExtension = "MZ";
+      interpreter = lib.getExe' wine "wine";
+    };
   };
 
   programs.nh = {
@@ -164,5 +179,8 @@
     curl
     wget
     unzip
+    wine
+    winetricks
+    qemu-user
   ];
 }
