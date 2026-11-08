@@ -42,4 +42,9 @@
   home.sessionVariables._ZO_ECHO = "1";
 
   programs.nix-your-shell.enable = true;
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
 }
