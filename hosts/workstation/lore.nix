@@ -44,8 +44,11 @@ in
     };
   };
 
-  # The server listens on every interface; only the tailnet reaches it.
-  # HTTP on 41339 (health check, presigned URLs) stays local.
+  # The server listens on every interface, and the NixOS firewall keeps it off the others.
+  # On tailscale0, tailscaled's own netfilter rules (netfilter mode "on") accept every port
+  # before this firewall sees the traffic, so the whole tailnet reaches all of the server,
+  # HTTP on 41339 (health check, presigned URLs) included. These openings only take effect
+  # if tailscaled stops diverting traffic (--netfilter-mode=nodivert or off).
   networking.firewall.interfaces.tailscale0 = {
     allowedTCPPorts = [ port ]; # gRPC
     allowedUDPPorts = [ port ]; # QUIC
