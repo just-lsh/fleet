@@ -9,7 +9,7 @@
 # Stop the container and copy the data folder before each bump.
 { pkgs, ... }:
 let
-  version = "0.60.0";
+  version = "0.72.0";
 
   # Upstream's Docker profile plus clone and unshare, so the Electron sandbox can make user namespaces.
   seccomp = pkgs.fetchurl {
@@ -26,7 +26,7 @@ in
   virtualisation.oci-containers = {
     backend = "podman";
     containers.openbot = {
-      image = "ghcr.io/nightly-labs/openbot:${version}@sha256:4d5f120495fa67e0cf5fbc537dc11b7708563a06317e75448a950387f7b390f7";
+      image = "ghcr.io/nightly-labs/openbot:${version}@sha256:516e7cf80e606c8437b6f363c1eb7c399ca20a8cae157237cc0c941246c61db7";
       # The database, workspaces, provider sign-ins and the keyring with its password, kept together.
       volumes = [ "${dataDir}:/data" ];
       extraOptions = [
