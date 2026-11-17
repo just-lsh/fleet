@@ -9,6 +9,7 @@ in
   imports = [
     inputs.disko.nixosModules.disko
     ./disk.nix
+    ./lore.nix
     ../../shared/common.nix
     ../../shared/desktop.nix
   ];
